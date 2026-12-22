@@ -222,4 +222,4 @@ No platform account, cookie or QR login. Paid per call from $0.02; errors are no
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 e5365bff7e040616、价格版本 115；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 ade5a521af1ab953、价格版本 118；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>
