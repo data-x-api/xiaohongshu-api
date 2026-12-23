@@ -2,7 +2,7 @@
 
 **小红书数据 API · 小红书笔记搜索 · 小红书评论采集 · 博主主页和笔记 · 蒲公英达人报价 · 小红书关键词指数**
 
-这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-xiaohongshu-api) 的小红书接口说明和能直接跑的脚本：33 个接口，一把 Key，按次付费，$0.02 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-xiaohongshu-api) 的小红书接口说明和能直接跑的脚本：37 个接口，一把 Key，按次付费，$0.02 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：试用最多 333 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-xiaohongshu-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) · [接进 AI（MCP）](#接进-aimcp) · [English](#english)
 
@@ -23,7 +23,7 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 | [小红书用户搜索](https://dataxapi.com/zh/apis/xiaohongshu/users/search/?ref=gh-xiaohongshu-api) | 按搜索词取一页小红书账号：用户编号、小红书号、昵称、头像、是否认证。 | $0.02 一次 |
 | [小红书热点](https://dataxapi.com/zh/apis/xiaohongshu/trends/list/?ref=gh-xiaohongshu-api) | 取小红书创作灵感里的热点话题：名称和平台给的热度值。 | $0.02 一次 |
 
-## 全部 33 个接口
+## 全部 37 个接口
 
 ### 笔记
 
@@ -60,6 +60,7 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 | [小红书蒲公英博主粉丝概览](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/followers/metrics/?ref=gh-xiaohongshu-api) | 按蒲公英博主编号取这位小红书博主粉丝的质量：粉丝数和近 30 天净增，活跃粉丝、互动粉丝、阅读粉丝、购买粉丝各有多少、占全部粉丝的比例，和超过了多少同类博主。看粉丝是不是真的在看、在买。 | $0.04 一次 | `xiaohongshu.pgy.creators.followers.metrics` |
 | [小红书蒲公英博主核心数据趋势](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/costs/history/?ref=gh-xiaohongshu-api) | 按蒲公英博主编号取这位小红书博主最近 30 天或 90 天每天的核心数据：CPM、CPE（互动单价）、CPV（阅读单价）、外溢进店单价，和单篇笔记曝光、阅读、互动、外溢进店人数的中位数，以及整段的汇总。可看日常笔记或合作笔记两种口径，看博主的投放性价比是在变好还是变差。 | $0.04 一次 | `xiaohongshu.pgy.creators.costs.history` |
 | [小红书蒲公英笔记数据](https://dataxapi.com/zh/apis/xiaohongshu/pgy/notes/get/?ref=gh-xiaohongshu-api) | 按笔记编号取蒲公英给品牌看的这篇小红书笔记的数据：曝光、阅读、点赞、收藏、评论、分享、带来的涨粉，报备的合作品牌，品牌组件（评论区、正文、底部）的点击率档位，以及标题、正文、图片、发布时间和博主编号。合作笔记结案、核对博主交付用。蒲公英只给自己博主的笔记数据，取不到数据的笔记（如品牌自己发的）返回 404。 | $0.04 一次 | `xiaohongshu.pgy.notes.get` |
+| [小红书蒲公英内容广场搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/posts/search/?ref=gh-xiaohongshu-api) | 按关键词搜蒲公英内容广场的笔记：标题、类型、发布日期、阅读量和收藏量，看什么内容正在跑量。 | $0.035 一次 | `xiaohongshu.pgy.posts.search` |
 
 ### 热榜和趋势
 
@@ -107,6 +108,24 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|
 | [小红书搜索框联想词](https://dataxapi.com/zh/apis/xiaohongshu/keywords/related/?ref=gh-xiaohongshu-api) | 按关键词取小红书搜索框里输入这个词时给的联想词（下拉补全），按小红书列出的顺序排，一次约 10 个。只有词和名次，没有指数。 | $0.02 一次 | `xiaohongshu.keywords.related` |
+
+### diandian
+
+| 接口 | 拿到什么 | 价格 | 编号 |
+|---|---|---|---|
+| [小红书点点网页版回答](https://dataxapi.com/zh/apis/xiaohongshu/diandian/get/?ref=gh-xiaohongshu-api) | 把问题发给网页版小红书点点，取回回答全文和它引用的小红书笔记。官方分享链接拿到才给。 | $0.12684 一次 | `xiaohongshu.diandian.get` |
+
+### app
+
+| 接口 | 拿到什么 | 价格 | 编号 |
+|---|---|---|---|
+| [小红书点点 App 回答](https://dataxapi.com/zh/apis/xiaohongshu/app/diandian/get/?ref=gh-xiaohongshu-api) | 把问题发给小红书点点的手机 App 端，取回回答全文和它引用的小红书笔记。可选整屏截图或仅提到品牌时截图。用登录账号采集，回答可能受账号习惯影响。 | $0.25356 一次 | `xiaohongshu.app.diandian.get` |
+
+### web
+
+| 接口 | 拿到什么 | 价格 | 编号 |
+|---|---|---|---|
+| [小红书点点网页版回答与截图](https://dataxapi.com/zh/apis/xiaohongshu/web/diandian/get/?ref=gh-xiaohongshu-api) | 取网页版小红书点点的回答和来源，查看引用笔记的标题和摘要。可选整屏截图或仅提到品牌时截图。 | $0.25356 一次 | `xiaohongshu.web.diandian.get` |
 
 ## 真实返回长什么样
 
@@ -222,4 +241,4 @@ No platform account, cookie or QR login. Paid per call from $0.02; errors are no
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 ade5a521af1ab953、价格版本 118；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 973ccc0e2a65106f、价格版本 120；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>
