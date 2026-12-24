@@ -188,6 +188,10 @@ curl -G "https://api.dataxapi.com/v1/xiaohongshu/notes/search" \
 |---|---|---|
 | [quickstart.py](examples/quickstart.py) | 取几页结果，存成 CSV | `cd examples && python3 quickstart.py 咖啡` |
 
+更完整的小工具：
+
+- [data-x-api/social-media-monitor](https://github.com/data-x-api/social-media-monitor)：每天自动盯小红书博主、关键词和笔记，有新的推到飞书、企业微信、钉钉
+
 ## 接进 AI（MCP）
 
 Claude Code：
@@ -414,4 +418,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 3e91a9267e4d952f、价格版本 133；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 d69fbdc8cca29173、价格版本 141；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>
