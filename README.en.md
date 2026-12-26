@@ -45,6 +45,27 @@ print(result["meta"]["billing"]["amount"])
 
 To watch creators, keywords and notes on Xiaohongshu every day without code, use [social-media-monitor](https://github.com/data-x-api/social-media-monitor): it reports what is new and what is growing fast, and posts it to Slack or Discord.
 
+## Which new brand mentions on Douyin and RedNote should I open first?
+
+On Dec 26, 2026 we used DataXAPI to search for 瑞幸咖啡 (Luckin Coffee) over the past week, newest first. One page of `douyin.videos.search` and one of `xiaohongshu.notes.search` cost $0.02 each. Deduplicating by platform and post ID left 6 Douyin videos and 20 RedNote posts with timestamps, engagement and original links. We spent $0.04, the cap for this run.
+
+Rank each platform separately by likes plus comments, then open the top two to check relevance. Links are masked here. The script prints the table to your terminal and saves no posts.
+
+| Platform | Posted UTC | Likes | Comments | Link |
+| --- | --- | --- | --- | --- |
+| Douyin | 12-25 08:22 | 532 | 53 | A |
+| Douyin | 12-25 09:01 | 9 | 2 | B |
+| RedNote | 12-26 01:52 | 9 | 8 | C |
+| RedNote | 12-25 23:05 | 7 | 0 | D |
+
+Use Python 3.9+ and set `DATAXAPI_API_KEY`. Run `git clone https://github.com/data-x-api/douyin-api.git` once and work from the `douyin-api` directory. Omit `--yes` for a free estimate.
+
+Substitute your own brand and rerun the command yourself next week. These one-page samples can overlap. Don’t use them to estimate total mentions or share of voice.
+
+`python3 examples/brand_week.py "瑞幸咖啡" --english --yes`
+
+Ask your AI “Use DataXAPI to search one page per platform for this brand on Douyin and RedNote over the past week. Deduplicate by platform and ID. Show the top two by likes plus comments on each with timestamps and links. Save no posts. Spend up to $0.04.”
+
 ## What you get
 
 A real call of 2026-12-25, `xiaohongshu.notes.search` with `query=露营装备`, `sort=popular`: 18 items for $0.02. Some of them:

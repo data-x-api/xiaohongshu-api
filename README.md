@@ -50,6 +50,27 @@ print(result["meta"]["billing"]["amount"])
 |---|---|---|
 | [quickstart.py](examples/quickstart.py) | 取几页结果，存成 CSV | `cd examples && python3 quickstart.py 咖啡` |
 
+## 同一品牌在抖音和小红书有哪些新帖值得点开？
+
+2026-12-26 用 DataXAPI 搜同一个品牌词“瑞幸咖啡”，限定近一周、最新在前。抖音 `douyin.videos.search` 和小红书 `xiaohongshu.notes.search` 各 1 页、各 $0.02，按平台和作品编号去重后得到 6 条视频、20 篇笔记。时间、赞评和原链同表显示，实扣 $0.04，每次最多 $0.04。
+
+各平台内按赞与评论之和排序，先点开前两条核对是不是在谈这家品牌。这里只展示各两行，原链已遮掉。数据只在终端显示，不保存笔记。
+
+| 来源 | 发布时间 UTC | 赞 | 评论 | 原链 |
+| --- | --- | --- | --- | --- |
+| 抖音 | 12-25 08:22 | 532 | 53 | A |
+| 抖音 | 12-25 09:01 | 9 | 2 | B |
+| 小红书 | 12-26 01:52 | 9 | 8 | C |
+| 小红书 | 12-25 23:05 | 7 | 0 | D |
+
+准备 Python 3.9+，设置环境变量 `DATAXAPI_API_KEY`。首次执行 `git clone https://github.com/data-x-api/douyin-api.git`，进入 `douyin-api` 目录。去掉 `--yes` 只看预算。
+
+换成你的品牌词，下周自己重跑同一命令。每次都是近七天的一页抽样，可能与上次重叠。需要计算全网声量或平台份额时不适用。
+
+`python3 examples/brand_week.py "瑞幸咖啡" --yes`
+
+可以直接问 AI “用 DataXAPI 在抖音、小红书各搜一页这个品牌近一周的新帖，按平台和编号去重，按赞评之和列出各自最值得点开的两条，带时间和原链。不要存笔记，最多 $0.04。”
+
 ## 真实返回长什么样
 
 2026-12-25 真跑的一次小红书笔记搜索（`xiaohongshu.notes.search`，`query=露营装备`、`sort=popular`），返回 18 条，花了 $0.02。其中几条：
