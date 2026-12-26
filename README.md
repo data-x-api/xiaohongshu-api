@@ -158,43 +158,43 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### 小红书数据怎么采集？官方后台、插件、爬虫、数据接口怎么选
 
-5 种办法，看你要谁的数据、要多少：自己账号的数据在小红书创作服务平台看，投放的合作笔记在蒲公英看；别人的公开笔记、评论和博主，几十条以内手动或用插件，量大、要定期取，就自己写爬虫或用数据接口。用 DataXAPI，搜一次笔记 $0.02（一页约 20 篇），不用你的小红书账号。
+5 种办法，看你要谁的数据、要多少：自己账号的数据在小红书创作服务平台看，投放的合作笔记在蒲公英看；别人的公开笔记、评论和博主，几十条以内手动或用插件，量大、要定期取，就自己写爬虫或用数据接口。用 DataXAPI，搜一次笔记 $0.02（一页约 20 篇），不用你的小红书账号。DataXAPI 有多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/how-to-collect-xiaohongshu-data/?ref=gh-xiaohongshu-api
 
 ### 小红书数据接口哪个好？官方开放平台、第三方接口、自己爬怎么选
 
-小红书开放平台目前只开放用户基本信息，读笔记的权限还写着规划中。所以要公开笔记和评论只有两条路：自己爬，或者用第三方接口。DataXAPI 有小红书接口，一把 Key 就能调，不用你的账号和 Cookie。
+小红书开放平台目前只开放用户基本信息，读笔记的权限还写着规划中。所以要公开笔记和评论只有两条路：自己爬，或者用第三方接口。DataXAPI 有小红书接口，一把 Key 就能调，不用你的账号和 Cookie。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/best-xiaohongshu-data-api/?ref=gh-xiaohongshu-api
 
 ### 小红书开放平台能拿到笔记和评论吗
 
-目前拿不到。它的文档只开放了一个权限 basic_info（授权用户的昵称、头像、性别、地区），读笔记写的是规划中，API 参考里也只有授权和基本信息相关的接口。
+目前拿不到。它的文档只开放了一个权限 basic_info（授权用户的昵称、头像、性别、地区），读笔记写的是规划中，API 参考里也只有授权和基本信息相关的接口。DataXAPI 有多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/xiaohongshu-open-platform-api/?ref=gh-xiaohongshu-api
 
 ### 小红书爬虫总被封，自己维护和按次调用各要花多少
 
-30 个词每天各搜一页，一个月 $18：搜索一页 $0.02，不用你的账号、Cookie 和代理。自己维护的爬虫没有按次费，花的是账号、代理、服务器和每次被封后修它的工时。把这些一个月的钱加起来，除以单价，就是两边打平的调用次数。
+30 个词每天各搜一页，一个月 $18：搜索一页 $0.02，不用你的账号、Cookie 和代理。自己维护的爬虫没有按次费，花的是账号、代理、服务器和每次被封后修它的工时。把这些一个月的钱加起来，除以单价，就是两边打平的调用次数。DataXAPI 有多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/xiaohongshu-scraper-blocked-cost/?ref=gh-xiaohongshu-api
 
 ### xiaohongshu-mcp 登录老失效，有不用登录的小红书 MCP 吗
 
-只读数据的话有。xiaohongshu-mcp 走的是你自己的账号，Cookie 过期、同一账号在别的网页端登录，都会掉线。DataXAPI 的 MCP 用一把 Key 读公开的笔记和评论，不用你的账号和 Cookie，一次 $0.02 起。它不能发笔记、点赞、评论。
+只读数据的话有。xiaohongshu-mcp 走的是你自己的账号，Cookie 过期、同一账号在别的网页端登录，都会掉线。DataXAPI 的 MCP 用一把 Key 读公开的笔记和评论，不用你的账号和 Cookie，一次 $0.02 起。它不能发笔记、点赞、评论。DataXAPI 有多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/xiaohongshu-mcp-without-login/?ref=gh-xiaohongshu-api
 
 ### 蒲公英博主怎么批量导出
 
-搜 5 页约 100 位博主，$0.2：调 xiaohongshu.pgy.creators.search 加 view=full，每页 $0.04，带报价和阅读、互动中位数。入围的再用 xiaohongshu.pgy.creators.metrics 和 xiaohongshu.pgy.creators.audience.get 取数据表现和粉丝画像，各 $0.04。一把 Key，不用登录你的蒲公英。
+搜 5 页约 100 位博主，$0.2：调 xiaohongshu.pgy.creators.search 加 view=full，每页 $0.04，带报价和阅读、互动中位数。入围的再用 xiaohongshu.pgy.creators.metrics 和 xiaohongshu.pgy.creators.audience.get 取数据表现和粉丝画像，各 $0.04。一把 Key，不用登录你的蒲公英。DataXAPI 有多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/export-xiaohongshu-pgy-creators/?ref=gh-xiaohongshu-api
 
 ### 小红书低粉爆文怎么找：筛选条件、真实结果和手工找法
 
-低粉爆文就是账号没多少粉丝、单篇却跑出来的笔记。用 DataXAPI 的小红书热门笔记榜，输入你的赛道词，每页 $0.04，这次每个词首屏 34 条，都带粉丝数、阅读、点赞和收藏，按“粉丝不超过 5,000、点赞不低于 1,000、收藏不低于点赞的三成”筛一遍就有名单；不花钱也能在 App 里手工找，慢一些。
+低粉爆文就是账号没多少粉丝、单篇却跑出来的笔记。用 DataXAPI 的小红书热门笔记榜，输入你的赛道词，每页 $0.04，这次每个词首屏 34 条，都带粉丝数、阅读、点赞和收藏，按“粉丝不超过 5,000、点赞不低于 1,000、收藏不低于点赞的三成”筛一遍就有名单；不花钱也能在 App 里手工找，慢一些。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/xiaohongshu-low-fan-viral-notes/?ref=gh-xiaohongshu-api
 
@@ -229,4 +229,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 2ab257e9aaf88344、价格版本 161；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 bcc5f20474afd972、价格版本 169；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>

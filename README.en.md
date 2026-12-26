@@ -163,31 +163,31 @@ No. One DataXAPI key is all you need. You sign up with an email address or a Goo
 
 ### How do I collect Xiaohongshu data? The official back ends, plugins, scrapers and data APIs
 
-5 ways, depending on whose data you want and how much: your own account's numbers are in Xiaohongshu's creator platform, and a campaign's sponsored notes in PGY (蒲公英); for other people's public notes, comments and creators, copy a few dozen by hand or with a plugin, and for many, or on a schedule, write a scraper or use a data API. With DataXAPI a note search is $0.02 (about 20 notes a page), with no Xiaohongshu account of yours.
+5 ways, depending on whose data you want and how much: your own account's numbers are in Xiaohongshu's creator platform, and a campaign's sponsored notes in PGY (蒲公英); for other people's public notes, comments and creators, copy a few dozen by hand or with a plugin, and for many, or on a schedule, write a scraper or use a data API. With DataXAPI a note search is $0.02 (about 20 notes a page), with no Xiaohongshu account of yours. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/how-to-collect-xiaohongshu-data/?ref=gh-xiaohongshu-api
 
 ### Which Xiaohongshu data API? The official platform, third-party APIs or your own scraper
 
-Xiaohongshu's open platform currently opens only basic user information; reading notes is listed as planned. So for public notes and comments there are two ways: scrape them yourself, or use a third-party API. DataXAPI has Xiaohongshu endpoints on one key, with no account or cookie of yours.
+Xiaohongshu's open platform currently opens only basic user information; reading notes is listed as planned. So for public notes and comments there are two ways: scrape them yourself, or use a third-party API. DataXAPI has Xiaohongshu endpoints on one key, with no account or cookie of yours. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/best-xiaohongshu-data-api/?ref=gh-xiaohongshu-api
 
 ### xiaohongshu-mcp keeps losing its login: is there a Xiaohongshu MCP that needs no login?
 
-Yes, if you only need to read. xiaohongshu-mcp works through your own account, so it drops when its cookies expire or when you log in to that account on another web page. DataXAPI's MCP server reads public notes and comments on a key, with no account or cookie of yours, from $0.02 a call. It cannot post, like or comment.
+Yes, if you only need to read. xiaohongshu-mcp works through your own account, so it drops when its cookies expire or when you log in to that account on another web page. DataXAPI's MCP server reads public notes and comments on a key, with no account or cookie of yours, from $0.02 a call. It cannot post, like or comment. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/xiaohongshu-mcp-without-login/?ref=gh-xiaohongshu-api
 
 ### How do Claude Code, Cursor and Codex read Xiaohongshu without cookies?
 
-From $0.02 a call, with no account or cookie of yours: connect DataXAPI's MCP server by pasting one sentence with your key into the agent, and it sets itself up. Then ask in plain words, and it searches notes and reads comments on that key.
+From $0.02 a call, with no account or cookie of yours: connect DataXAPI's MCP server by pasting one sentence with your key into the agent, and it sets itself up. Then ask in plain words, and it searches notes and reads comments on that key. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/claude-code-cursor-codex-read-xiaohongshu/?ref=gh-xiaohongshu-api
 
 ### How do I check Xiaohongshu note search rankings in bulk?
 
-Call xiaohongshu.notes.search for each keyword and find your note's ID in the results: its place in the list is its place for that search. A page is about 20 notes at $0.02, so 30 keywords checked once a day come to $4.2 a week for the top 20.
+Call xiaohongshu.notes.search for each keyword and find your note's ID in the results: its place in the list is its place for that search. A page is about 20 notes at $0.02, so 30 keywords checked once a day come to $4.2 a week for the top 20. DataXAPI reads Xiaohongshu (RedNote) with 30+ endpoints, from $0.02 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/xiaohongshu-search-rank-tracking/?ref=gh-xiaohongshu-api
 
@@ -214,4 +214,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 2ab257e9aaf88344, price book 161; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-xiaohongshu-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog bcc5f20474afd972, price book 169; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-xiaohongshu-api) has the current ones.</sub>
