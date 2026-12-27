@@ -19,6 +19,15 @@ The Xiaohongshu (RedNote) API from DataXAPI searches notes by keyword and reads 
 | What is said in a video note | [`xiaohongshu.videos.transcript.get`](https://dataxapi.com/apis/xiaohongshu/videos/transcript/get/?ref=gh-xiaohongshu-api) | $0.02 a call, plus $0.0038 a minute of video |  |
 | Today's trending topics | [`xiaohongshu.trends.list`](https://dataxapi.com/apis/xiaohongshu/trends/list/?ref=gh-xiaohongshu-api) | $0.02 a call |  |
 
+## No code: export free on the site
+
+Open the page, paste a link and save the CSV. **No sign-up**, free, with a daily limit:
+
+- [Xiaohongshu (RedNote) comment export](https://dataxapi.com/tools/xiaohongshu-comment-export/?ref=gh-xiaohongshu-api): the first 20
+- [Xiaohongshu creator notes export](https://dataxapi.com/tools/xiaohongshu-creator-notes-export/?ref=gh-xiaohongshu-api): the latest 20
+
+To export while you browse, use the [browser extension](https://dataxapi.com/tools/browser-extension/?ref=gh-xiaohongshu-api): one click saves comments, posts and search results to Excel, pay per use past the free part.
+
 ## Quick start
 
 [Create a key](https://dataxapi.com/signin/?button=gh-xiaohongshu-api), put it in `DATAXAPI_API_KEY`, then:
@@ -214,4 +223,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 974cce55a7e1570e, price book 184; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-xiaohongshu-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog a9552af8358abaeb, price book 186; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-xiaohongshu-api) has the current ones.</sub>

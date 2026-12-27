@@ -19,6 +19,15 @@
 | 视频笔记转文字 | [`xiaohongshu.videos.transcript.get`](https://dataxapi.com/zh/apis/xiaohongshu/videos/transcript/get/?ref=gh-xiaohongshu-api) | $0.02 一次，另按视频每分钟 $0.0038 | [看教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/video-to-text-xiaohongshu-bilibili-douyin.md) |
 | 取今天的热点话题 | [`xiaohongshu.trends.list`](https://dataxapi.com/zh/apis/xiaohongshu/trends/list/?ref=gh-xiaohongshu-api) | $0.02 一次 | [看教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/hot-lists-to-one-table.md) |
 
+## 不写代码：网页上先免费导出
+
+打开网页，贴一条链接就能导出，存成 CSV。**不用注册**，免费，每天次数有限：
+
+- [小红书评论导出](https://dataxapi.com/zh/tools/xiaohongshu-comment-export/?ref=gh-xiaohongshu-api)：前 20 条
+- [小红书博主笔记导出](https://dataxapi.com/zh/tools/xiaohongshu-creator-notes-export/?ref=gh-xiaohongshu-api)：最新 20 条
+
+边看边导，装[浏览器插件](https://dataxapi.com/zh/tools/browser-extension/?ref=gh-xiaohongshu-api)：在网页上点一下，评论、作品和搜索结果存成 Excel，超出免费的部分按次付费。
+
 ## 快速开始
 
 1. [注册拿 Key](https://dataxapi.com/zh/signin/?button=gh-xiaohongshu-api)（`dx_` 开头），放进环境变量：`export DATAXAPI_API_KEY=dx_...`
@@ -229,4 +238,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 974cce55a7e1570e、价格版本 184；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 a9552af8358abaeb、价格版本 186；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>
