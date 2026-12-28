@@ -4,7 +4,7 @@ English | [简体中文](README.md)
 
 The Xiaohongshu (RedNote) API from DataXAPI searches notes by keyword and reads notes, comments, accounts, topics and trends as JSON. It also covers shop products and PGY (蒲公英) creator rates, audiences and keyword index. There are 37 endpoints from $0.02 a call, and you need no RedNote account, Chinese phone number or cookie. Errors are not charged.
 
-[Get a key](https://dataxapi.com/signin/?button=gh-xiaohongshu-api) ($0.10 of free trial credit, up to 5 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-xiaohongshu-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-xiaohongshu-api) · [Use it from an AI (MCP)](#use-it-in-claude-cursor-or-chatgpt-mcp)
+[Get a key](https://dataxapi.com/signin/?button=gh-xiaohongshu-api) ($0.10 of free trial credit, up to 5 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-xiaohongshu-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-xiaohongshu-api) · [Connect your AI in one command](#let-your-ai-use-it-one-command)
 
 ## What you can do
 
@@ -18,6 +18,20 @@ The Xiaohongshu (RedNote) API from DataXAPI searches notes by keyword and reads 
 | Search index of a keyword, day by day | [`xiaohongshu.pgy.keywords.history`](https://dataxapi.com/apis/xiaohongshu/pgy/keywords/history/?ref=gh-xiaohongshu-api) | $0.04 a call | [Read](https://dataxapi.com/guides/xiaohongshu-pgy-keywords/) |
 | What is said in a video note | [`xiaohongshu.videos.transcript.get`](https://dataxapi.com/apis/xiaohongshu/videos/transcript/get/?ref=gh-xiaohongshu-api) | $0.02 a call, plus $0.0038 a minute of video |  |
 | Today's trending topics | [`xiaohongshu.trends.list`](https://dataxapi.com/apis/xiaohongshu/trends/list/?ref=gh-xiaohongshu-api) | $0.02 a call |  |
+
+## Let your AI use it: one command
+
+Works for Claude Code, Codex, Cursor and WorkBuddy. [Sign up](https://dataxapi.com/signin/?button=gh-xiaohongshu-api) (free trial, no card), install Node.js 20 or later, open the client once and quit it, then run:
+
+```bash
+npx -y dataxapi@latest connect
+```
+
+Check the code in your browser and approve. There is no key to copy. It backs up your config and adds only the DataXAPI entry; add `--undo` to remove it. Open the client again and ask:
+
+> Find recent Xiaohongshu notes that review sunscreen, list the ten most liked, and read the comments on the first.
+
+Looking up endpoints and prices is free, so you can have it quote first. For other clients, see [manual setup](#use-it-in-claude-cursor-or-chatgpt-mcp).
 
 ## No code: export free on the site
 
@@ -135,7 +149,7 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 
 ## Use it in Claude, Cursor or ChatGPT (MCP)
 
-Claude Code:
+The one-command way is [above](#let-your-ai-use-it-one-command). To set it up by hand, get a key first. Claude Code:
 
 ```bash
 claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"
@@ -158,7 +172,7 @@ Cursor, in `~/.cursor/mcp.json`:
 
 ChatGPT and Claude on the web or desktop: add a custom connector with the address `https://api.dataxapi.com/mcp` and sign in to DataXAPI when asked. No key to paste.
 
-Then ask in plain words, for example: "Find recent Xiaohongshu notes that review sunscreen and sum up what people complain about." Your AI can look up endpoints and prices free before it spends anything.
+Then ask in plain words, for example: "Find recent Xiaohongshu notes that review sunscreen, list the ten most liked, and read the comments on the first." Your AI can look up endpoints and prices free before it spends anything.
 
 ## Questions
 
