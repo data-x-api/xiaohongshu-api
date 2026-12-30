@@ -2,9 +2,9 @@
 
 简体中文 | [English](README.en.md)
 
-用代码或 AI 取小红书的公开数据：按关键词搜笔记，读全文、图片和评论，取博主资料和全部笔记，查蒲公英达人报价、粉丝画像和关键词搜索指数。37 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-xiaohongshu-api) Key 都能调，按次付费，$0.02 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+用代码或 AI 取小红书的公开数据：按关键词搜笔记，读全文、图片和评论，取博主资料和全部笔记，查蒲公英达人报价、粉丝画像和关键词搜索指数。42 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-xiaohongshu-api) Key 都能调，按次付费，$0.015 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
-[免费拿 Key：注册送 $0.10 试用，在这里最多 5 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-xiaohongshu-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) · [一条命令接进 AI](#让-ai-直接用一条命令接好)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
+[免费拿 Key：注册送 $0.10 试用，在这里最多 6 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-xiaohongshu-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) · [一条命令接进 AI](#让-ai-直接用一条命令接好)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
 ## 能用来做什么
 
@@ -110,7 +110,7 @@ print(result["meta"]["billing"]["amount"])
 
 每个接口都是同一种结构：列表在 `data.items`，单个在 `data.item`，下一页用 `page.next_cursor`，这次扣了多少在 `meta.billing.amount`，平台不给的字段为 `null` 并在 `meta.unavailable` 里写明。
 
-## 全部 37 个接口
+## 全部 42 个接口
 
 | 类别 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|---|
@@ -118,6 +118,7 @@ print(result["meta"]["billing"]["amount"])
 | 笔记 | [小红书笔记详情](https://dataxapi.com/zh/apis/xiaohongshu/notes/get/?ref=gh-xiaohongshu-api) | 按笔记编号或链接取一篇小红书笔记：标题、正文、作者、互动数、图片，以及是不是报备过的品牌合作笔记。 | $0.02 一次 | `xiaohongshu.notes.get` |
 | 笔记 | [小红书笔记评论](https://dataxapi.com/zh/apis/xiaohongshu/notes/comments/list/?ref=gh-xiaohongshu-api) | 按笔记编号或链接取一页小红书一级评论，按时间从新到旧，也可按最热：正文、评论者、点赞数、回复数、发布时间。 | $0.02 一次 | `xiaohongshu.notes.comments.list` |
 | 笔记 | [小红书无水印原图和实况图下载地址](https://dataxapi.com/zh/apis/xiaohongshu/notes/media/get/?ref=gh-xiaohongshu-api) | 给一篇小红书图文笔记的编号、链接或分享文字，返回每张图片的无水印原图地址（平台保存的最大尺寸，带宽高和格式），实况图另给那段视频的地址；地址不用带请求头，过期了再调一次即可。只用于图文笔记，视频笔记用 xiaohongshu.videos.media.get。 | $0.02 一次 | `xiaohongshu.notes.media.get` |
+| 笔记 | [小红书低粉黑马爆文榜](https://dataxapi.com/zh/apis/xiaohongshu/notes/breakout/list/?ref=gh-xiaohongshu-api) | 按类目和榜日取最多 50 篇低粉高互动笔记，带作者粉丝数、总互动、点赞和收藏展示值，可查昨天及历史榜。 | $0.015 一次 | `xiaohongshu.notes.breakout.list` |
 | 账号 | [小红书用户笔记](https://dataxapi.com/zh/apis/xiaohongshu/users/notes/list/?ref=gh-xiaohongshu-api) | 按用户编号或主页链接取一页该账号发布的小红书笔记：标题、正文、互动数、图片、是否置顶。 | $0.02 一次 | `xiaohongshu.users.notes.list` |
 | 账号 | [小红书用户资料](https://dataxapi.com/zh/apis/xiaohongshu/users/get/?ref=gh-xiaohongshu-api) | 按用户编号或主页链接取小红书账号资料：昵称、小红书号、简介、粉丝数、关注数、笔记数、是否认证，以及主页显示的性别和自填地区。 | $0.02 一次 | `xiaohongshu.users.get` |
 | 账号 | [小红书用户搜索](https://dataxapi.com/zh/apis/xiaohongshu/users/search/?ref=gh-xiaohongshu-api) | 按搜索词取一页小红书账号：用户编号、小红书号、昵称、头像、是否认证。 | $0.02 一次 | `xiaohongshu.users.search` |
@@ -136,10 +137,14 @@ print(result["meta"]["billing"]["amount"])
 | 蒲公英（达人和关键词指数） | [小红书蒲公英博主核心数据趋势](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/costs/history/?ref=gh-xiaohongshu-api) | 按蒲公英博主编号取这位小红书博主最近 30 天或 90 天每天的核心数据：CPM、CPE（互动单价）、CPV（阅读单价）、外溢进店单价，和单篇笔记曝光、阅读、互动、外溢进店人数的中位数，以及整段的汇总。可看日常笔记或合作笔记两种口径，看博主的投放性价比是在变好还是变差。 | $0.04 一次 | `xiaohongshu.pgy.creators.costs.history` |
 | 蒲公英（达人和关键词指数） | [小红书蒲公英笔记数据](https://dataxapi.com/zh/apis/xiaohongshu/pgy/notes/get/?ref=gh-xiaohongshu-api) | 按笔记编号取蒲公英给品牌看的这篇小红书笔记的数据：曝光、阅读、点赞、收藏、评论、分享、带来的涨粉，报备的合作品牌，品牌组件（评论区、正文、底部）的点击率档位，以及标题、正文、图片、发布时间和博主编号。合作笔记结案、核对博主交付用。蒲公英只给自己博主的笔记数据，取不到数据的笔记（如品牌自己发的）返回 404。 | $0.04 一次 | `xiaohongshu.pgy.notes.get` |
 | 蒲公英（达人和关键词指数） | [小红书蒲公英内容广场搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/posts/search/?ref=gh-xiaohongshu-api) | 按关键词搜蒲公英内容广场的笔记：标题、类型、发布日期、阅读量和收藏量，看什么内容正在跑量。 | $0.035 一次 | `xiaohongshu.pgy.posts.search` |
+| 蒲公英（达人和关键词指数） | [小红书蒲公英关键词大盘](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/metrics/?ref=gh-xiaohongshu-api) | 查一个词的搜索指数、搜索人数、笔记数、总曝光与阅读，30 天环比直接读百分数，标签描述合作博主的内容类目和人设。 | $0.045 一次 | `xiaohongshu.pgy.keywords.metrics` |
+| 蒲公英（达人和关键词指数） | [小红书蒲公英直播买手搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/live_creators/search/?ref=gh-xiaohongshu-api) | 按昵称找直播买手，返回达人编号、品类、开播计划、预约与选品进度、佣金要求和销售档位，每页最多 20 人，游标最多续至第 250 页。 | $0.045 一次 | `xiaohongshu.pgy.live_creators.search` |
 | 热榜和趋势 | [小红书热点](https://dataxapi.com/zh/apis/xiaohongshu/trends/list/?ref=gh-xiaohongshu-api) | 取小红书创作灵感里的热点话题：名称和平台给的热度值。 | $0.02 一次 | `xiaohongshu.trends.list` |
 | 商城商品 | [小红书商品搜索](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/search/?ref=gh-xiaohongshu-api) | 按搜索词取一页小红书商城的商品：标题、现价和原价（人民币）、已售件数、图片、店铺。看到的是 App 海外地区版本的商城（地区每次可能不同），促销和能不能买可能和国内用户看到的不一样。 | $0.02 一次 | `xiaohongshu.shop.products.search` |
 | 商城商品 | [小红书商品详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/get/?ref=gh-xiaohongshu-api) | 按商品编号取小红书商城的一件商品：标题、现价和原价（人民币）、图片、评分、评价数、店铺。看到的是 App 海外地区版本的商品页（地区每次可能不同），促销和能不能买可能和国内用户看到的不一样。 | $0.02 一次 | `xiaohongshu.shop.products.get` |
 | 商城商品 | [小红书商品评价](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/reviews/list/?ref=gh-xiaohongshu-api) | 按商品编号取小红书商城这件商品排在最前的一页买家评价：正文、评分、买的规格、晒图、点赞数。 | $0.02 一次 | `xiaohongshu.shop.products.reviews.list` |
+| 商城商品 | [小红书店铺详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/sellers/get/?ref=gh-xiaohongshu-api) | 用商城商品搜索或详情里的 shop.id 查店名、累计售出件数、粉丝和评分，按店计费。 | $0.045 一次 | `xiaohongshu.shop.sellers.get` |
+| 商城商品 | [小红书店铺在售商品](https://dataxapi.com/zh/apis/xiaohongshu/shop/sellers/products/list/?ref=gh-xiaohongshu-api) | 按店铺编号取一页商品，分开给商品组和规格号、原展示价、券后展示价及销量，按综合排序，续页沿用同一店号和游标。 | $0.045 一次 | `xiaohongshu.shop.sellers.products.list` |
 | 视频 | [小红书视频笔记详情（视频地址和字幕）](https://dataxapi.com/zh/apis/xiaohongshu/videos/get/?ref=gh-xiaohongshu-api) | 按笔记编号或链接取一篇小红书视频笔记：标题、正文、作者、互动数，加上视频文件地址、时长、封面、平台生成的中文字幕（SRT，可当文字稿），以及是不是报备过的品牌合作笔记。只用于视频笔记；图文笔记用笔记详情。 | $0.02 一次 | `xiaohongshu.videos.get` |
 | 视频 | [小红书视频转文字（文案提取、逐字稿）](https://dataxapi.com/zh/apis/xiaohongshu/videos/transcript/get/?ref=gh-xiaohongshu-api) | 给一篇小红书视频笔记的链接、分享文案或编号，返回视频里说的话：全文、每一句的起止时间和现成的 SRT 字幕，连同标题、作者和时长；平台给视频生成了字幕的直接用字幕，没有的识别语音，可以区分说话人。每次收费，识别语音的另按视频分钟数收，用平台字幕的不另收。5 分钟以内的视频直接返回文字；超过 5 分钟、2 小时以内的先回一个凭证（job），过一会儿带着它再调这个接口取文字，按实际分钟数收，只在取到文字时收。 | $0.02 一次，另按视频每分钟 $0.0038 | `xiaohongshu.videos.transcript.get` |
 | 视频 | [小红书无水印视频下载地址（各档清晰度和字幕）](https://dataxapi.com/zh/apis/xiaohongshu/videos/media/get/?ref=gh-xiaohongshu-api) | 给一篇小红书视频笔记的编号、链接或分享文字，返回无水印视频的全部文件地址：每种编码（H.264、H.265 等）的每档清晰度，带宽高、码率和大小，另有备用地址，以及封面和平台生成的字幕文件（SRT，按语言给）；地址不用带请求头，取不到了再调一次即可。只用于视频笔记，图文笔记用 xiaohongshu.notes.media.get。 | $0.02 一次 | `xiaohongshu.videos.media.get` |
@@ -181,7 +186,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### 小红书数据怎么采集？官方后台、插件、爬虫、数据接口怎么选
 
-5 种办法，看你要谁的数据、要多少：自己账号的数据在小红书创作服务平台看，投放的合作笔记在蒲公英看；别人的公开笔记、评论和博主，几十条以内手动或用插件，量大、要定期取，就自己写爬虫或用数据接口。用 DataXAPI，搜一次笔记 $0.02（一页约 20 篇），不用你的小红书账号。DataXAPI 有多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
+5 种办法，看你要谁的数据、要多少：自己账号的数据在小红书创作服务平台看，投放的合作笔记在蒲公英看；别人的公开笔记、评论和博主，几十条以内手动或用插件，量大、要定期取，就自己写爬虫或用数据接口。用 DataXAPI，搜一次笔记 $0.02（一页约 20 篇），不用你的小红书账号。DataXAPI 有多个小红书接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/how-to-collect-xiaohongshu-data/?ref=gh-xiaohongshu-api
 
@@ -193,25 +198,25 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### 小红书开放平台能拿到笔记和评论吗
 
-目前拿不到。它的文档只开放了一个权限 basic_info（授权用户的昵称、头像、性别、地区），读笔记写的是规划中，API 参考里也只有授权和基本信息相关的接口。DataXAPI 有多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
+目前拿不到。它的文档只开放了一个权限 basic_info（授权用户的昵称、头像、性别、地区），读笔记写的是规划中，API 参考里也只有授权和基本信息相关的接口。DataXAPI 有多个小红书接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/xiaohongshu-open-platform-api/?ref=gh-xiaohongshu-api
 
 ### 小红书爬虫总被封，自己维护和按次调用各要花多少
 
-30 个词每天各搜一页，一个月 $18：搜索一页 $0.02，不用你的账号、Cookie 和代理。自己维护的爬虫没有按次费，花的是账号、代理、服务器和每次被封后修它的工时。把这些一个月的钱加起来，除以单价，就是两边打平的调用次数。DataXAPI 有多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
+30 个词每天各搜一页，一个月 $18：搜索一页 $0.02，不用你的账号、Cookie 和代理。自己维护的爬虫没有按次费，花的是账号、代理、服务器和每次被封后修它的工时。把这些一个月的钱加起来，除以单价，就是两边打平的调用次数。DataXAPI 有多个小红书接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/xiaohongshu-scraper-blocked-cost/?ref=gh-xiaohongshu-api
 
 ### xiaohongshu-mcp 登录老失效，有不用登录的小红书 MCP 吗
 
-只读数据的话有。xiaohongshu-mcp 走的是你自己的账号，Cookie 过期、同一账号在别的网页端登录，都会掉线。DataXAPI 的 MCP 用一把 Key 读公开的笔记和评论，不用你的账号和 Cookie，一次 $0.02 起。它不能发笔记、点赞、评论。DataXAPI 有多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
+只读数据的话有。xiaohongshu-mcp 走的是你自己的账号，Cookie 过期、同一账号在别的网页端登录，都会掉线。DataXAPI 的 MCP 用一把 Key 读公开的笔记和评论，不用你的账号和 Cookie，一次 $0.02 起。它不能发笔记、点赞、评论。DataXAPI 有多个小红书接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/xiaohongshu-mcp-without-login/?ref=gh-xiaohongshu-api
 
 ### 蒲公英博主怎么批量导出
 
-搜 5 页约 100 位博主，$0.2：调 xiaohongshu.pgy.creators.search 加 view=full，每页 $0.04，带报价和阅读、互动中位数。入围的再用 xiaohongshu.pgy.creators.metrics 和 xiaohongshu.pgy.creators.audience.get 取数据表现和粉丝画像，各 $0.04。一把 Key，不用登录你的蒲公英。DataXAPI 有多个小红书接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
+搜 5 页约 100 位博主，$0.2：调 xiaohongshu.pgy.creators.search 加 view=full，每页 $0.04，带报价和阅读、互动中位数。入围的再用 xiaohongshu.pgy.creators.metrics 和 xiaohongshu.pgy.creators.audience.get 取数据表现和粉丝画像，各 $0.04。一把 Key，不用登录你的蒲公英。DataXAPI 有多个小红书接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/export-xiaohongshu-pgy-creators/?ref=gh-xiaohongshu-api
 
@@ -254,4 +259,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 1de0c4eb5998179e、价格版本 192；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 25282316053e765a、价格版本 196；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>
