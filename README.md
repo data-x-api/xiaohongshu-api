@@ -118,7 +118,7 @@ print(result["meta"]["billing"]["amount"])
 | 笔记 | [小红书笔记详情](https://dataxapi.com/zh/apis/xiaohongshu/notes/get/?ref=gh-xiaohongshu-api) | 按笔记编号或链接取一篇小红书笔记：标题、正文、作者、互动数、图片，以及是不是报备过的品牌合作笔记。 | $0.02 一次 | `xiaohongshu.notes.get` |
 | 笔记 | [小红书笔记评论](https://dataxapi.com/zh/apis/xiaohongshu/notes/comments/list/?ref=gh-xiaohongshu-api) | 按笔记编号或链接取一页小红书一级评论，按时间从新到旧，也可按最热：正文、评论者、点赞数、回复数、发布时间。 | $0.02 一次 | `xiaohongshu.notes.comments.list` |
 | 笔记 | [小红书无水印原图和实况图下载地址](https://dataxapi.com/zh/apis/xiaohongshu/notes/media/get/?ref=gh-xiaohongshu-api) | 给一篇小红书图文笔记的编号、链接或分享文字，返回每张图片的无水印原图地址（平台保存的最大尺寸，带宽高和格式），实况图另给那段视频的地址；地址不用带请求头，过期了再调一次即可。只用于图文笔记，视频笔记用 xiaohongshu.videos.media.get。 | $0.02 一次 | `xiaohongshu.notes.media.get` |
-| 笔记 | [小红书低粉黑马爆文榜](https://dataxapi.com/zh/apis/xiaohongshu/notes/breakout/list/?ref=gh-xiaohongshu-api) | 按类目和榜日取最多 50 篇低粉高互动笔记，带作者粉丝数、总互动、点赞和收藏展示值，可查昨天及历史榜。 | $0.015 一次 | `xiaohongshu.notes.breakout.list` |
+| 笔记 | [小红书低粉黑马爆文榜](https://dataxapi.com/zh/apis/xiaohongshu/notes/breakout/list/?ref=gh-xiaohongshu-api) | 按类目和榜日取最多 50 篇低粉高互动笔记，带作者粉丝数、总互动、点赞和收藏展示值，可查昨天及历史榜。每日 18:00 更新昨日榜单，支持近 30 天（北京时间）。 | $0.015 一次 | `xiaohongshu.notes.breakout.list` |
 | 账号 | [小红书用户笔记](https://dataxapi.com/zh/apis/xiaohongshu/users/notes/list/?ref=gh-xiaohongshu-api) | 按用户编号或主页链接取一页该账号发布的小红书笔记：标题、正文、互动数、图片、是否置顶。 | $0.02 一次 | `xiaohongshu.users.notes.list` |
 | 账号 | [小红书用户资料](https://dataxapi.com/zh/apis/xiaohongshu/users/get/?ref=gh-xiaohongshu-api) | 按用户编号或主页链接取小红书账号资料：昵称、小红书号、简介、粉丝数、关注数、笔记数、是否认证，以及主页显示的性别和自填地区。 | $0.02 一次 | `xiaohongshu.users.get` |
 | 账号 | [小红书用户搜索](https://dataxapi.com/zh/apis/xiaohongshu/users/search/?ref=gh-xiaohongshu-api) | 按搜索词取一页小红书账号：用户编号、小红书号、昵称、头像、是否认证。 | $0.02 一次 | `xiaohongshu.users.search` |
@@ -259,4 +259,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 25282316053e765a、价格版本 196；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 d47997e3f68b38b0、价格版本 197；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>
