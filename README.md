@@ -17,7 +17,7 @@
 | 查蒲公英博主的报价和数据 | [`xiaohongshu.pgy.creators.get`](https://dataxapi.com/zh/apis/xiaohongshu/pgy/creators/get/?ref=gh-xiaohongshu-api) | $0.04 一次 | [看教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/creator-rates-xingtu-pgy.md) |
 | 查关键词的搜索指数走势 | [`xiaohongshu.pgy.keywords.history`](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/history/?ref=gh-xiaohongshu-api) | $0.04 一次 | [看教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/xiaohongshu-pgy-keywords.md) |
 | 视频笔记转文字 | [`xiaohongshu.videos.transcript.get`](https://dataxapi.com/zh/apis/xiaohongshu/videos/transcript/get/?ref=gh-xiaohongshu-api) | $0.02 一次，另按视频每分钟 $0.0038 | [看教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/video-to-text-xiaohongshu-bilibili-douyin.md) |
-| 取今天的热点话题 | [`xiaohongshu.trends.list`](https://dataxapi.com/zh/apis/xiaohongshu/trends/list/?ref=gh-xiaohongshu-api) | $0.02 一次 | [看教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/hot-lists-to-one-table.md) |
+| 取创作灵感榜（搜索热榜暂停） | [`xiaohongshu.trends.list`](https://dataxapi.com/zh/apis/xiaohongshu/trends/list/?ref=gh-xiaohongshu-api) | $0.02 一次 |  |
 
 ## 让 AI 直接用：一条命令接好
 
@@ -139,7 +139,7 @@ print(result["meta"]["billing"]["amount"])
 | 蒲公英（达人和关键词指数） | [小红书蒲公英内容广场搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/posts/search/?ref=gh-xiaohongshu-api) | 按关键词搜蒲公英内容广场的笔记：标题、类型、发布日期、阅读量和收藏量，看什么内容正在跑量。 | $0.035 一次 | `xiaohongshu.pgy.posts.search` |
 | 蒲公英（达人和关键词指数） | [小红书蒲公英关键词大盘](https://dataxapi.com/zh/apis/xiaohongshu/pgy/keywords/metrics/?ref=gh-xiaohongshu-api) | 查一个词的搜索指数、搜索人数、笔记数、总曝光与阅读，30 天环比直接读百分数，标签描述合作博主的内容类目和人设。 | $0.045 一次 | `xiaohongshu.pgy.keywords.metrics` |
 | 蒲公英（达人和关键词指数） | [小红书蒲公英直播买手搜索](https://dataxapi.com/zh/apis/xiaohongshu/pgy/live_creators/search/?ref=gh-xiaohongshu-api) | 按昵称找直播买手，返回达人编号、品类、开播计划、预约与选品进度、佣金要求和销售档位，每页最多 20 人，游标最多续至第 250 页。 | $0.045 一次 | `xiaohongshu.pgy.live_creators.search` |
-| 热榜和趋势 | [小红书热点](https://dataxapi.com/zh/apis/xiaohongshu/trends/list/?ref=gh-xiaohongshu-api) | 取小红书创作灵感里的热点话题：名称和平台给的热度值。 | $0.02 一次 | `xiaohongshu.trends.list` |
+| 热榜和趋势 | [小红书热点](https://dataxapi.com/zh/apis/xiaohongshu/trends/list/?ref=gh-xiaohongshu-api) | 取小红书创作灵感里的热点话题：名称和平台给的热度值。搜索热榜 hot_search 暂停提供。 | $0.02 一次 | `xiaohongshu.trends.list` |
 | 商城商品 | [小红书商品搜索](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/search/?ref=gh-xiaohongshu-api) | 按搜索词取一页小红书商城的商品：标题、现价和原价（人民币）、已售件数、图片、店铺。看到的是 App 海外地区版本的商城（地区每次可能不同），促销和能不能买可能和国内用户看到的不一样。 | $0.02 一次 | `xiaohongshu.shop.products.search` |
 | 商城商品 | [小红书商品详情](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/get/?ref=gh-xiaohongshu-api) | 按商品编号取小红书商城的一件商品：标题、现价和原价（人民币）、图片、评分、评价数、店铺。看到的是 App 海外地区版本的商品页（地区每次可能不同），促销和能不能买可能和国内用户看到的不一样。 | $0.02 一次 | `xiaohongshu.shop.products.get` |
 | 商城商品 | [小红书商品评价](https://dataxapi.com/zh/apis/xiaohongshu/shop/products/reviews/list/?ref=gh-xiaohongshu-api) | 按商品编号取小红书商城这件商品排在最前的一页买家评价：正文、评分、买的规格、晒图、点赞数。 | $0.02 一次 | `xiaohongshu.shop.products.reviews.list` |
@@ -192,7 +192,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### 小红书数据接口哪个好？官方开放平台、第三方接口、自己爬怎么选
 
-小红书开放平台目前只开放用户基本信息，读笔记的权限还写着规划中。所以要公开笔记和评论只有两条路：自己爬，或者用第三方接口。DataXAPI 有小红书接口，一把 Key 就能调，不用你的账号和 Cookie。试用金 $0.1，按所选接口单价扣费，失败不收费。
+要读别人的公开笔记和评论，得用第三方接口或者自己爬，小红书官方接口只给店铺订单、自己的投放数据和授权用户的基础资料。用 DataXAPI 搜笔记、取一级评论各 $0.02 一页，回复另按页取，一把 Key 就能调，不用小红书账号或 Cookie。DataXAPI 有多个小红书接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/best-xiaohongshu-data-api/?ref=gh-xiaohongshu-api
 
@@ -259,4 +259,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 d47997e3f68b38b0、价格版本 197；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 b69f90945cac4a0f、价格版本 202；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-xiaohongshu-api) 为准。</sub>

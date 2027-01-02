@@ -17,7 +17,7 @@ The Xiaohongshu (RedNote) API from DataXAPI searches notes by keyword and reads 
 | A creator's rates and audience on PGY (蒲公英) | [`xiaohongshu.pgy.creators.get`](https://dataxapi.com/apis/xiaohongshu/pgy/creators/get/?ref=gh-xiaohongshu-api) | $0.04 a call | [Read](https://dataxapi.com/guides/xiaohongshu-pgy-creator-rates/) |
 | Search index of a keyword, day by day | [`xiaohongshu.pgy.keywords.history`](https://dataxapi.com/apis/xiaohongshu/pgy/keywords/history/?ref=gh-xiaohongshu-api) | $0.04 a call | [Read](https://dataxapi.com/guides/xiaohongshu-pgy-keywords/) |
 | What is said in a video note | [`xiaohongshu.videos.transcript.get`](https://dataxapi.com/apis/xiaohongshu/videos/transcript/get/?ref=gh-xiaohongshu-api) | $0.02 a call, plus $0.0038 a minute of video |  |
-| Today's trending topics | [`xiaohongshu.trends.list`](https://dataxapi.com/apis/xiaohongshu/trends/list/?ref=gh-xiaohongshu-api) | $0.02 a call |  |
+| Creator inspiration (hot_search suspended) | [`xiaohongshu.trends.list`](https://dataxapi.com/apis/xiaohongshu/trends/list/?ref=gh-xiaohongshu-api) | $0.02 a call |  |
 
 ## Let your AI use it: one command
 
@@ -138,7 +138,7 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 | PGY creator marketplace and keyword index | [Xiaohongshu PGY content search](https://dataxapi.com/apis/xiaohongshu/pgy/posts/search/?ref=gh-xiaohongshu-api) | Search the notes in Xiaohongshu's PGY (蒲公英) content square: title, type, date, reads and saves. | $0.035 a call | `xiaohongshu.pgy.posts.search` |
 | PGY creator marketplace and keyword index | [Xiaohongshu PGY keyword overview](https://dataxapi.com/apis/xiaohongshu/pgy/keywords/metrics/?ref=gh-xiaohongshu-api) | Read search interest, searchers, note counts, impressions, reads and 30-day changes for one term. | $0.045 a call | `xiaohongshu.pgy.keywords.metrics` |
 | PGY creator marketplace and keyword index | [Xiaohongshu livestream buyer search](https://dataxapi.com/apis/xiaohongshu/pgy/live_creators/search/?ref=gh-xiaohongshu-api) | Find up to 20 live shopping hosts per page with schedules, bookings, product slots and commissions. | $0.045 a call | `xiaohongshu.pgy.live_creators.search` |
-| Trends and hot lists | [Xiaohongshu trends](https://dataxapi.com/apis/xiaohongshu/trends/list/?ref=gh-xiaohongshu-api) | Get the hot topics Xiaohongshu suggests to creators: name and the platform's heat score. | $0.02 a call | `xiaohongshu.trends.list` |
+| Trends and hot lists | [Xiaohongshu trends](https://dataxapi.com/apis/xiaohongshu/trends/list/?ref=gh-xiaohongshu-api) | Get the hot topics Xiaohongshu suggests to creators: name and the platform's heat score. The hot_search list is suspended. | $0.02 a call | `xiaohongshu.trends.list` |
 | Shop products | [Xiaohongshu product search](https://dataxapi.com/apis/xiaohongshu/shop/products/search/?ref=gh-xiaohongshu-api) | Search the products of Xiaohongshu's shop by terms: title, current and original price in yuan, units sold, picture, shop. What is seen is the shop of the app's version for a region abroad (the region may differ from one call to the next): promotions and whether an item can be bought may not be what a user in China sees. | $0.02 a call | `xiaohongshu.shop.products.search` |
 | Shop products | [Xiaohongshu product detail](https://dataxapi.com/apis/xiaohongshu/shop/products/get/?ref=gh-xiaohongshu-api) | Get a product of Xiaohongshu's shop by its ID: title, current and original price in yuan, pictures, rating, reviews, shop. What is seen is the product's page in the app's version for a region abroad (the region may differ from one call to the next): promotions and whether it can be bought may not be what a user in China sees. | $0.02 a call | `xiaohongshu.shop.products.get` |
 | Shop products | [Xiaohongshu product reviews](https://dataxapi.com/apis/xiaohongshu/shop/products/reviews/list/?ref=gh-xiaohongshu-api) | Get the first page of buyers' reviews of a product of Xiaohongshu's shop by the product's ID: text, rating, variant bought, pictures, likes. | $0.02 a call | `xiaohongshu.shop.products.reviews.list` |
@@ -244,4 +244,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog d47997e3f68b38b0, price book 197; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-xiaohongshu-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog b69f90945cac4a0f, price book 202; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-xiaohongshu-api) has the current ones.</sub>
